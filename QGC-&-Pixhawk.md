@@ -10,8 +10,20 @@ This is the software we use to analyze data from the PixHawk and to configure it
 
 ### [Installation](https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html)
 
+### Running through the Raspberry Pi
+<img alt="image" src="https://github.com/user-attachments/assets/924d4da1-f4e6-4713-96d9-038beaf31778" />
+
+
+You can run the following command on the **raspberry pi** to start the MavProxy
+```
+mavproxy.py --master=/dev/Pixhawk --baudrate 57600 --out udp:0.0.0.0:14550
+```
+
+Now you should be able to see it in QGC if it all works correctly
+
 ### Misc
-To plot values, go to Analyze Tools > MAVLink Inspector
+
+**To plot values**, go to Analyze Tools > MAVLink Inspector
 then find the message type that contains the information you want to plot then press the tick mark to plot it
 
 ## MAVLink
