@@ -1,7 +1,12 @@
 ## [Pixhawk Firmware](https://www.ardusub.com/quick-start/installing-ardusub.html)
-Should be very rarely necessary
+Reflashing it should be very rarely necessary \
+**ALWAYS CALIBRATE AFTER FLASHING**
+
+<img width="479" height="437" alt="image" src="https://github.com/user-attachments/assets/13181a2d-09ec-422d-bfee-b8e0a8525170" /> \
+This is the thruster / frame configuration that we use
 
 ## QGroundControl
+This is the software we use to analyze data from the PixHawk and to configure it / interact it with a user interface
 
 ### [Installation](https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html)
 
@@ -18,7 +23,9 @@ This is the protocol we use to communicate with the pixhawk
 - [Description of formats for common messages](https://mavlink.io/en/services/)
 
 ## PixHawk Modes
-
+- In Manual Mode the vehicle will only output motor controls based on the pilot input from the joysticks. There is no feedback stabilization, heading holding, or depth holding.
+- In Stabilize Mode the vehicle will stabilize roll to level and it will maintain heading when not commanded to turn. The vertical control is left entirely to the pilot.
+- In Depth Hold Mode the vehicle will hold depth unless you command it to dive/ascend. It will also stabilize roll to level and maintain heading when not commanded to turn.
 
 ## PixHawk Controls
 This is when using it with QGroundControl
