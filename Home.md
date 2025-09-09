@@ -1,3 +1,4 @@
 Welcome to the mira wiki!
 
-[Ardusub](https://www.ardusub.com)
+## Important Links
+[Ardusub Wiki](https://www.ardusub.com)
