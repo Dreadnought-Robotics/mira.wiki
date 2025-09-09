@@ -14,7 +14,7 @@ colcon build --packages-select=<package-name>
 ## Networking
 
 **To connect your laptop to the raspberry pi**, open the computer's ethernet configuration and configure it something like this
-<img alt="image" src="https://github.com/user-attachments/assets/7e9fc099-5647-4ad1-882e-9273de522935" />
+<img alt="image" src="https://github.com/user-attachments/assets/7e9fc099-5647-4ad1-882e-9273de522935" /> \
 
 Use your own random number after `192.168.2.` and not `41` (That's mine)
 
