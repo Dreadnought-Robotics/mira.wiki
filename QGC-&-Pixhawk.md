@@ -2,7 +2,7 @@
 Reflashing it should be very rarely necessary \
 **ALWAYS CALIBRATE AFTER FLASHING**
 
-<img width="479" height="437" alt="image" src="https://github.com/user-attachments/assets/13181a2d-09ec-422d-bfee-b8e0a8525170" /> \
+<img  alt="image" src="https://github.com/user-attachments/assets/13181a2d-09ec-422d-bfee-b8e0a8525170" /> \
 This is the thruster / frame configuration that we use
 
 ## QGroundControl
@@ -29,5 +29,5 @@ This is the protocol we use to communicate with the pixhawk
 
 ## PixHawk Controls
 This is when using it with QGroundControl
-<img width="1920" height="1440" alt="image" src="https://github.com/user-attachments/assets/2f2e6731-0523-4099-bb0c-ba76ecbe0f1b" />
+<img  alt="image" src="https://github.com/user-attachments/assets/2f2e6731-0523-4099-bb0c-ba76ecbe0f1b" />
 
