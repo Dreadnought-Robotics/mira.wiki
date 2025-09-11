@@ -30,3 +30,21 @@ ssh <username>@<hostname>.local
 ssh -X dntpi@192.168.2.3
 # Note the -X that you need
 ```
+
+## Device Setup
+
+**To setup udev rules**, Use the values from `lsusb` or `lsusb -vvv` and the following template for your udev rules,
+```
+
+# FOR PIXHAWK
+SUBSYSTEM=="tty", ATTRS{idVendor}=="26ac", ATTRS{idProduct}=="0032", MODE="0666", SYMLINK+="Pixhawk"
+
+# FOR CAMERA
+SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="082d", MODE="0666"
+SUBSYSTEM=="video4linux", GROUP="video", MODE="0666"
+
+```
+
+Put this file as `96-mira.rules` in /etc/udev/rules.d
+
+**To use a new / different camera**, Modify / add another launch file in `mira2_perception`, copy the template from [camera_1.launch](https://github.com/davidnoronha1/mira/blob/master/src/mira2_perception/launch/camera_1.launch) and **always change the following attributes**: vendor id, product id & serial number
