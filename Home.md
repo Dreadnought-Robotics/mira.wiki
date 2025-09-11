@@ -1,8 +1,8 @@
 Welcome to the mira wiki!
 
 ## Important Links
-[Ardusub Wiki](https://www.ardusub.com)
-[CUDA Installation](https://github.com/sanjaydinesh19/ml-session)
+- [Ardusub Wiki](https://www.ardusub.com)
+- [CUDA Installation](https://github.com/sanjaydinesh19/ml-session)
 
 ## Sessions
 
