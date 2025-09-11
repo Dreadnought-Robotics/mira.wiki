@@ -19,6 +19,9 @@ You can run the following command on the **raspberry pi** to start the MavProxy
 mavproxy.py --master=/dev/Pixhawk --baudrate 57600 --out udp:0.0.0.0:14550
 ```
 
+> [!NOTE]
+> If the udev rules for the pixhawk have not been installed yet, replace `/dev/Pixhawk` with `/dev/ttyACM0`
+
 Now you should be able to see it in QGC if it all works correctly
 
 ### Misc
