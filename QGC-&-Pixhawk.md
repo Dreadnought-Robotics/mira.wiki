@@ -18,6 +18,10 @@ You can run the following command on the **raspberry pi** to start the MavProxy
 ```
 mavproxy.py --master=/dev/Pixhawk --baudrate 57600 --out udp:0.0.0.0:14550
 ```
+or alternativley run the following command in this workspace
+```
+make proxy-pixhawk
+```
 
 > [!NOTE]
 > If the udev rules for the pixhawk have not been installed yet, replace `/dev/Pixhawk` with `/dev/ttyACM0`
