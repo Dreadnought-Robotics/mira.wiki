@@ -48,3 +48,4 @@ SUBSYSTEM=="video4linux", GROUP="video", MODE="0666"
 Put this file as `96-mira.rules` in /etc/udev/rules.d
 
 **To use a new / different camera**, Modify / add another launch file in `mira2_perception`, copy the template from [camera_1.launch](https://github.com/davidnoronha1/mira/blob/master/src/mira2_perception/launch/camera_1.launch) and **always change the following attributes**: vendor id, product id & serial number
+You can find the corresponding values for these attributes from `lsusb -vvv`
