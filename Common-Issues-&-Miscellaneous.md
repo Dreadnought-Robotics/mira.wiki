@@ -2,12 +2,22 @@
 
 ## Workspace / Building
 
-**Building a single package**:
+- **Building a single package**:
 Do this when some package is failing to build and stopping something like the control master from working
 
 ```
 colcon build --packages-select=<package-name>
 ```
+
+- 
+```
+CMake Error at /opt/ros/jazzy/share/ament_cmake_target_dependencies/cmake/ament_target_dependencies.cmake:77 (message):
+  ament_target_dependencies() the passed package name 'camera_info_manager'
+  was not found before
+Call Stack (most recent call first):
+  CMakeLists.txt:35 (ament_target_dependencies)
+```
+When you get something like this, you have forgotten find_package() in your CMakeLists
 
 # TIPS & TRICKS
 
