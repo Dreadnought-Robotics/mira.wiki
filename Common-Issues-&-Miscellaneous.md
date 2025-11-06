@@ -59,3 +59,5 @@ Put this file as `96-mira.rules` in /etc/udev/rules.d
 
 **To use a new / different camera**, Modify / add another launch file in `mira2_perception`, copy the template from [camera_1.launch](https://github.com/davidnoronha1/mira/blob/master/src/mira2_perception/launch/camera_1.launch) and **always change the following attributes**: vendor id, product id & serial number
 You can find the corresponding values for these attributes from `lsusb -vvv`
+
+**To extract images from a ROS bag**, Use [rosbag2images](https://github.com/CyberAgentAILab/rosbag2images) or if otherwise [this script](https://gist.github.com/davidnoronha1/b9ff2cc346d70703c63c5d3e43aaab9e)
