@@ -41,6 +41,20 @@ ssh -X dntpi@192.168.2.3
 # Note the -X that you need
 ```
 
+## Camera Feed
+To examine the camera feed without using ROS and to have a half decent framerate, you can use ffmpeg to create a h264 or mjpeg stream to your laptop
+
+ON RASPBERRY PI:
+```
+ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video0 -c:v copy -f mjpeg udp://192.168.2.42:8554
+```
+Replace `192.168.2.42` with your laptop's IP address
+
+ON LAPTOP:
+```
+ffplay -fflags nobuffer -flags low_delay -strict experimental -probesize 32 -sync ext udp://0.0.0.0:8554
+```
+
 ## Device Setup
 
 **To setup udev rules**, Use the values from `lsusb` or `lsusb -vvv` and the following template for your udev rules,
