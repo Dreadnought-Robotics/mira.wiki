@@ -1,3 +1,5 @@
+See Also: [QGC & Pixhawk](https://github.com/davidnoronha1/mira/wiki/QGC-&-Pixhawk) for direct control
+
 This is documenting how to setup the AUV in ROV mode for dataset collection or whatever, from a programming perspective, instructions for what happens we'll cover in-person or here if anyone feels like adding
 
 <img alt="image" src="https://github.com/user-attachments/assets/122a94e6-4245-4954-a3ac-5b8d708d2b5b" />
