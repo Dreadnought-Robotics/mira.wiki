@@ -20,7 +20,7 @@ mavproxy.py --master=/dev/Pixhawk --baudrate 57600 --out udp:0.0.0.0:14550
 ```
 or alternativley run the following command in this workspace
 ```
-make proxy-pixhawk
+make proxy-pixhawk LAPTOP_IP=192.168.2.X
 ```
 
 > [!NOTE]
