@@ -1,14 +1,14 @@
 # Installation & Setup
+You'll need to have [ROS2 Jazzy](https://docs.ros.org/en/jazzy/Installation.html) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
 
-## rosdep Installation
-Use if `make install-deps` fails
+Then:
 ```
-uv tool install rosdep
-sudo $(which rosdep) init
-rosdep update
+git clone https://github.com/davidnoronha1/mira
+cd mira
+make install-deps
+make build
 ```
 
 # Usage
 
-- alt_master:
-`make alt_master`
+There's many shortcuts in the Makefile, see `make help` to see all of them
