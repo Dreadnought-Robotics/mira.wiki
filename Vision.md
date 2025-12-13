@@ -2,20 +2,27 @@
 
 To launch use
 ```
-ros2 launch mira2_perception camera_1.launch # Bottom Camera
-ros2 launch mira2_perception camera_2.launch # Front Camera
+# ros2 launch mira2_perception camera_1.launch # Bottom Camera
+make camera_1
+# ros2 launch mira2_perception camera_2.launch # Front Camera
+make camera_2
 ```
 
 To view use
 ```
-uv run ./src/dependencies/camera_driver_ffmpeg/teststream.py
+uv run ./src/dependencies/camera_driver/teststream.py
 ```
 **If on laptop (GCS)**: Do the following `ip addr add ${GIVEN_UDP_IPV4_ADDRESS} dev ${ETHERNET_DEVICE} autojoin`
 Where GIVEN_UDP_IPV4_ADDRESS is the address printed out by the script and ETHERNET_DEVICE can be found by using `ip link` and searching for the one starting with `e`
 
+Also see [this article on troubleshooting it](https://fojta.wordpress.com/2014/09/24/troubleshooting-multicast-with-linux/)
+And be sure to run this `sysctl net.ipv4.icmp_echo_ignore_broadcasts=0`
+
+Be patient it takes time to work, to quickly see the video feed do `ffplay -f mjpeg <given udp address>
+
 To record use
 ```
-uv run ./src/dependencies/camera_driver_ffmpeg/recordstream.py
+uv run ./src/dependencies/camera_driver/recordstream.py
 ```
 
 To subscribe to the camera feed, use the following snippet (OpenCV)
