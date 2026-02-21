@@ -2,38 +2,21 @@
 
 To launch use
 ```
-# ros2 launch mira2_perception camera_1.launch # Bottom Camera
+# ros2 launch mira2_perception camera_front.launch # Bottom Camera
 make camera_1
-# ros2 launch mira2_perception camera_2.launch # Front Camera
+# ros2 launch mira2_perception camera_bottom.launch # Front Camera
 make camera_2
+
+# Any connected camera
+make camera_auto
+
 ```
 
-To view use
-```
-uv run ./src/dependencies/camera_driver/teststream.py
-```
-**If on laptop (GCS)**: Do the following `ip addr add ${GIVEN_UDP_IPV4_ADDRESS} dev ${ETHERNET_DEVICE} autojoin`
-Where GIVEN_UDP_IPV4_ADDRESS is the address printed out by the script and ETHERNET_DEVICE can be found by using `ip link` and searching for the one starting with `e`
+> [!WARNING]
+> The IMX335 cameras all report the same vendor ID, product ID & serial no so the software can't differentiate between them besides them being on different USB ports -> This may result in them being swapped.
 
-Also see [this article on troubleshooting it](https://fojta.wordpress.com/2014/09/24/troubleshooting-multicast-with-linux/)
-And be sure to run this `sysctl net.ipv4.icmp_echo_ignore_broadcasts=0`
+To connect to the camera stream, use the ROS2 topic `/camera_{name}/image_raw` or preferably use [image_transport](https://wiki.ros.org/image_transport) ([tutorial](https://github.com/ros-perception/image_transport_tutorials#cpp_simple_image_sub)) since it can automatically select the most optimal image transport for efficient transfer
 
-Be patient it takes time to work, to quickly see the video feed do `ffplay -f mjpeg <given udp address>
+If not using ROS2 then you can use OpenCV's VideoCapture with the rtsp stream URL which will look something like `rtsp://<MACHINE_IP>:2001/image_rtsp` and should be printed when the node is launched.
 
-To record use
-```
-uv run ./src/dependencies/camera_driver/recordstream.py
-```
-
-To subscribe to the camera feed, use the following snippet (OpenCV)
-```python3
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = (
-    "fifo_size;500000|overrun_nonfatal;1|fflags;nobuffer|flags;low_delay|framedrop;1"
-)
-
-
-# UDP MJPEG stream URL with FFmpeg low-latency options
-url = input("Enter the UDP MJPEG stream URL (e.g., udp://127.0.0.1:8554): ")
-
-cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
-```
+This is also the preferable way to view the camera stream externally, You can use `ffplay <RTSP_URL>` to view it from any connected device
