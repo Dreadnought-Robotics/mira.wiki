@@ -6,7 +6,7 @@ This is documenting how to setup the AUV in ROV mode for dataset collection or w
 
 The following instructions require you to have sourced the ROS workspace, ROS distro and venv like detailed in README.md
 
-## ON RASPBERRY PI
+## ON ONBOARD COMPUTE
 ```
 make alt_master
 ```
