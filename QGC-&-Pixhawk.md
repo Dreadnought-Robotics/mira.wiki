@@ -50,3 +50,91 @@ This is the protocol we use to communicate with the pixhawk
 This is when using it with QGroundControl
 <img  alt="image" src="https://github.com/user-attachments/assets/2f2e6731-0523-4099-bb0c-ba76ecbe0f1b" />
 
+## PixHawk Calibration
+
+Reflashing should be very rarely necessary  
+**ALWAYS CALIBRATE AFTER FLASHING**
+
+Calibration is performed through QGroundControl with ArduSub running on the Pixhawk.
+
+### Sensor Calibration Steps
+1. Connect the Pixhawk and open QGroundControl.
+2. Go to **Vehicle Setup**.
+3. Select **Sensors**.
+4. Follow the on-screen calibration sequence.
+
+---
+
+### Accelerometer
+Used for stabilization and orientation reference.
+
+Steps:
+- Click **Accelerometer → Calibrate**
+- Place the vehicle in each requested orientation:
+  - Level
+  - Left side
+  - Right side
+  - Nose down
+  - Nose up
+  - Upside down
+- Hold still until each step completes.
+
+---
+
+### Compass
+Defines heading reference.
+
+Steps:
+- Click **Compass → Calibrate**
+- Slowly rotate the vehicle in all directions until calibration completes.
+
+> [!NOTE]
+> Perform compass calibration away from metal objects, batteries, and power supplies.
+
+---
+
+### Level Horizon
+Defines the vehicle’s flat reference.
+
+Steps:
+- Place the vehicle perfectly level.
+- Click **Level Horizon**.
+- Confirm calibration.
+
+---
+
+### Pressure / Depth Sensor
+Required for Depth Hold mode.
+
+Steps:
+- Ensure the vehicle is dry and at atmospheric pressure.
+- Run **Pressure / Barometer Calibration**.
+- Wait for confirmation.
+
+---
+
+### Joystick 
+- Open **Joystick** setup.
+- Follow stick movement prompts.
+- Verify correct channel responses.
+
+---
+
+### Verification
+After calibration:
+- Open **Analyze Tools → MAVLink Inspector**
+- Confirm sensor values are stable
+- Test modes:
+  - Manual
+  - Stabilize
+  - Depth Hold
+
+---
+
+### Recalibrate When
+- Firmware is flashed
+- Vehicle is transported long distance
+- Heading becomes inaccurate
+- Depth hold becomes unstable
+- Hardware configuration changes
+
