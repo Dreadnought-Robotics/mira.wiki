@@ -4,6 +4,7 @@ The coordinate system is different between OpenCV + ZED, ROS and Ardupilot, Thro
 Reference:
 - ROS [Coordinate System](https://www.ros.org/reps/rep-0103.html) [Coordinate Frames](https://www.ros.org/reps/rep-0105.html)
 - OpenCV [Coordinate System](https://learnopencv.com/geometry-of-image-formation/)
+- ArduPilot [NED](https://docs.px4.io/main/en/contribute/notation)
 
 # Transforms
 
