@@ -6,7 +6,38 @@ Reference:
 - OpenCV [Coordinate System](https://learnopencv.com/geometry-of-image-formation/)
 - ArduPilot [NED](https://docs.px4.io/main/en/contribute/notation)
 
-# Transforms
+# Transforms & Poses
+**Transform** is the mathematical relationship (translation + rotation) between two coordinate frames. **Pose** is the position and orientation of an object/frame expressed *relative to a specific reference frame* — essentially a transform from a reference frame to that object's frame.
+
+In TF2, `frame_id` is the **parent frame** (the "from" frame) and `child_frame_id` is the **child frame** (the "to" frame). The transform answers: *"where is the child, expressed in the parent's coordinates?"*
+
+[TF2 Tutorials](https://docs.ros.org/en/rolling/Tutorials/Intermediate/Tf2/Tf2-Main.html)
+
+---
+
+### Examples
+
+```python
+# 1. Robot base relative to the world/map
+t.header.frame_id = "map"           # parent
+t.child_frame_id = "base_link"      # child
+# → "where is the robot base in the map?"
+
+# 2. Camera mounted on the robot
+t.header.frame_id = "base_link"     # parent
+t.child_frame_id = "camera_link"    # child
+# → "where is the camera relative to the robot base?"
+
+# 3. Lidar mounted on the robot
+t.header.frame_id = "base_link"
+t.child_frame_id = "lidar_link"
+
+# 4. An object detected by the camera
+t.header.frame_id = "camera_link"
+t.child_frame_id = "detected_object"
+```
+
+The TF tree flows: `map → odom → base_link → camera_link → detected_object`, and TF2 lets you look up the transform between **any two frames** in the tree automatically.
 
 # Tuning
 # PID Tuning
