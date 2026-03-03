@@ -28,5 +28,7 @@ export OPENCV_FFMPEG_CAPTURE_OPTIONS="fifo_size;500000|overrun_nonfatal;1|fflags
 
 Alternativley, take the calibration info from [here](https://docs.google.com/spreadsheets/d/1e0XSJkmfluJ2176J2wu4kyMkYDVgI-w4tvqM8HKR2c4)
 
-This is also the preferable way to view the camera stream externally, You can use `ffplay <RTSP_URL>` to view it from any connected device
-
+This is also the preferable way to view the camera stream externally, For minimal latency when viewing the RTSP stream externally, use:
+```bash
+ffplay -fflags nobuffer -flags low_delay -fifo_size 500000 -overrun_nonfatal 1 -framedrop -vf "setpts=0" rtsp://192.168.2.6:8554/image_rtsp
+```
