@@ -30,5 +30,5 @@ Alternativley, take the calibration info from [here](https://docs.google.com/spr
 
 This is also the preferable way to view the camera stream externally, For minimal latency when viewing the RTSP stream externally, use:
 ```bash
-ffplay -fflags nobuffer -flags low_delay -fifo_size 500000 -overrun_nonfatal 1 -framedrop -vf "setpts=0" rtsp://192.168.2.6:8554/image_rtsp
+ffplay -fflags nobuffer -flags low_delay -framedrop -vf "setpts=0" rtsp://192.168.2.6:8554/image_rtsp
 ```
