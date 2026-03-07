@@ -2,10 +2,8 @@
 
 To launch use
 ```
-# ros2 launch mira2_perception camera_front.launch # Bottom Camera
-make camera_1
-# ros2 launch mira2_perception camera_bottom.launch # Front Camera
-make camera_2
+make camera_bottomcam
+make camera_frontcam
 
 # Any connected camera
 make camera_auto
