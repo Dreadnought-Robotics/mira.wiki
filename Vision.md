@@ -83,6 +83,11 @@ If running with OpenCV, you can export the following env var for better performa
 ```
 export OPENCV_FFMPEG_CAPTURE_OPTIONS="fifo_size;500000|overrun_nonfatal;1|fflags;nobuffer|flags;low_delay|framedrop;1|vf;setpts=0"
 ```
+Alternativley, this python snippet can be embedded:
+```python3
+import os
+os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "fifo_size;500000|overrun_nonfatal;1|fflags;nobuffer|flags;low_delay|framedrop;1|vf;setpts=0"
+```
 
 > [!NOTE]
 > If you are using the camera image to generate a pose / transform, Please be careful to use the appropriate frame id for each source camera > and also use the calibration provided by /camera_{name}/camera_info
