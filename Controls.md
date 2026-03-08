@@ -51,3 +51,13 @@ It should show a TUI like this:
 
 >[!WARNING]
 >The tuner isnt perfect - please be careful in usage
+
+# Behaviour Tree
+The plan is for all future tasks to be converted to behaviour trees, Which look like this: 
+<img width="1984" height="1155" alt="image" src="https://github.com/user-attachments/assets/9a767f35-6b6d-4238-bf99-eb2643a04a3a" />
+
+Right now the bucket task and an example task in [https://github.com/Dreadnought-Robotics/mira/tree/master/src/mira2_actions](mira2_actions), To visualize the behaviour tree, You can run `ros2 launch mira2_actions mira2_actions_launch.py` to generate a `mira2_bt_models.xml` , There is a [https://github.com/Dreadnought-Robotics/mira/blob/master/src/mira2_actions/mira2_bt_models.xml](default one) in mira2_actions;
+
+You can use [https://www.behaviortree.dev/groot/](Groot2) to load the generated XML file which contains the action definitions, you can then load the behaviour tree, which uses the actions that were defined. 
+
+You can also connect to the live running node from Groot2 using the address `{MACHINE_IP}:1337` where MACHINE_IP is the IP of the machine running the mira2_action_server
