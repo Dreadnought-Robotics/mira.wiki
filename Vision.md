@@ -96,3 +96,10 @@ This is also the preferable way to view the camera stream externally, For minima
 ```bash
 ffplay -fflags nobuffer -flags low_delay -framedrop -vf "setpts=0" rtsp://192.168.2.6:8554/image_rtsp
 ```
+
+### Calibration
+```
+ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.108 image:=/camera/image_raw --no-service-check
+```
+
+Where 8x6 is the number of inner vertices, square is the side length of any square in cm (usually 0.025) and image are the topics from where to take the images
