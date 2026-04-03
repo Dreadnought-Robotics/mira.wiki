@@ -103,3 +103,12 @@ ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.108 image:=/c
 ```
 
 Where 8x6 is the number of inner vertices, square is the side length of any square in cm (usually 0.025) and image are the topics from where to take the images
+
+## New Camera
+To configure a new camera, You only need to find its usb device path, which can be obtained from `gst-device-monitor-1.0 Video/Source`, Which gives output like this
+```
+...
+device.usb_path = "usb-3610000.usb-2.4" <-- A String like this
+...
+```
+Put this into the launch file, [example](https://github.com/Dreadnought-Robotics/mira/blob/master/src/mira2_perception/launch/camera_front.launch.py)
